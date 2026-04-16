@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skylar Graphics | Limitless Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { skylarPink: '#D81159', skylarBlue: '#004A98' } } } }
+    </script>
+</head>
+<body class="bg-[#0a0a0a] text-white font-sans overflow-x-hidden relative">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 left-0 w-full z-50 p-6 flex justify-between items-center pointer-events-none">
+        <img src="assets/skylar_graphics_logo.png" alt="Logo" class="h-10 md:h-14 object-contain pointer-events-auto">
+        <!-- MODAL TRIGGER BUTTON -->
+        <button onclick="toggleModal()" class="pointer-events-auto px-6 py-2 bg-white text-black font-bold rounded-full hover:bg-skylarPink hover:text-white transition-all duration-300 text-sm shadow-lg">
+            LET'S TALK
+        </button>
+    </nav>
+
+    <!-- CONTACT MODAL (Hidden by default) -->
+    <div id="contactModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center bg-black/80 backdrop-blur-xl p-6">
+        <div class="bg-zinc-900 border border-white/10 p-8 rounded-3xl w-full max-w-sm text-center relative">
+            <button onclick="toggleModal()" class="absolute top-4 right-4 text-zinc-500 hover:text-white">✕</button>
+            <h2 class="text-2xl font-bold mb-8">Choose a method</h2>
+            <div class="flex flex-col gap-4">
+                <!-- WhatsApp Link (Replace with his number) -->
+                <a href="https://wa.me/233268842595" target="_blank" class="w-full py-4 bg-[#25D366] text-white rounded-2xl font-bold flex items-center justify-center gap-3">
+                    WHATSAPP
+                </a>
+                <!-- Phone Link -->
+                <a href="tel:+233268842595" class="w-full py-4 bg-skylarBlue text-white rounded-2xl font-bold flex items-center justify-center gap-3">
+                    PHONE CALL
+                </a>
+                <!-- Email Link -->
+                <a href="mailto:skylargraphics7@gmail.com" class="w-full py-4 bg-skylarPink text-white rounded-2xl font-bold flex items-center justify-center gap-3">
+                    SEND EMAIL
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CANVAS BACKGROUND -->
+    <div class="canvas-container fixed top-0 left-0 w-full h-screen z-0">
+        <canvas id="hero-canvas" class="w-full h-full object-cover opacity-60"></canvas>
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0a0a0a]"></div>
+    </div>
+
+    <!-- FLOATING PNG ASSETS (Fixed Positioning) -->
+    <div class="fixed inset-0 pointer-events-none z-20 overflow-hidden">
+        <!-- Positions set to be visible on screen start -->
+        <img src="assets/icecream.png" id="float-icecream" class="absolute w-40 md:w-64 opacity-0 left-[10%] top-[40%]">
+        <img src="assets/hairoil.png" id="float-hairoil" class="absolute w-32 md:w-56 opacity-0 right-[10%] top-[50%]">
+    </div>
+
+    <main class="relative z-30">
+        
+        <!-- Section 1: Hero -->
+        <section class="h-[100vh] flex flex-col items-center justify-center text-center px-4">
+            <h1 class="hero-title text-5xl md:text-9xl font-bold tracking-tighter">
+                Skylar <span class="text-skylarPink">Graphics</span>
+            </h1>
+            <p class="limitless-text text-lg md:text-3xl tracking-[0.5em] uppercase text-skylarBlue mt-4">L i m i t l e s s</p>
+        </section>
+
+<!-- Section 2: Independent Bio Elements (No Background) -->
+<section class="relative z-30 px-6 md:px-32 flex flex-col items-start gap-[40vh] py-[20vh]">
+    
+    <!-- Independent Block 1: Intro -->
+    <div class="bio-intro max-w-2xl">
+        <h2 class="text-skylarPink text-xl font-bold mb-4 uppercase tracking-tighter">Founder & CEO</h2>
+        <h3 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Amoakohene Rapheal</h3>
+        <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
+            Bringing vision to life through quintessential design. At Skylar Graphics, I don't just create; I take out your corporate spirit and spill it onto the page.
+        </p>
+    </div>
+
+    <!-- Independent Block 2: Mission -->
+    <div class="bio-mission max-w-xl md:self-end text-right border-r-4 border-skylarBlue pr-6">
+        <h4 class="text-2xl md:text-3xl font-bold mb-4 text-white">My Mission</h4>
+        <p class="text-lg text-gray-400 leading-relaxed">
+            To elevate, celebrate and advance your business while delivering quintessential customer relationships and visually appealing products that resonate with your audience.
+        </p>
+    </div>
+
+    <!-- Independent Block 3: Vision -->
+    <div class="bio-vision max-w-xl border-l-4 border-skylarPink pl-6">
+        <h4 class="text-2xl md:text-3xl font-bold mb-4 text-white">My Vision</h4>
+        <p class="text-lg text-gray-400 leading-relaxed">
+            To provide top-level inspiration and guidance for our clients, supporting the broader business mission and strategy to ensure long-term brand success.
+        </p>
+    </div>
+
+</section>
+
+        <!-- Section 3: Product Focus (Trigger for floating images) -->
+        <section id="trigger-products" class="h-[80vh] flex items-center justify-center text-center px-6">
+            <div class="max-w-2xl gsap-fade-up">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">Print. Brand. Advertise.</h2>
+                <p class="text-lg text-gray-400">Our masterpieces speak for themselves. We place your brand where it truly belongs.</p>
+            </div>
+        </section>
+
+        <!-- Section 4: What We Do (Tightened Height) -->
+        <section class="py-16 px-6 md:px-20 bg-black/60 backdrop-blur-lg">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="gsap-fade-up text-4xl font-bold mb-12 text-center">What I Do</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="gsap-fade-up p-6 border border-white/5 bg-zinc-900/40 rounded-3xl">
+                        <h3 class="text-xl font-bold mb-3 text-skylarBlue">Design</h3>
+                        <p class="text-gray-400 text-sm">Logos, Social Media, Branding, Infographics.</p>
+                    </div>
+                    <div class="gsap-fade-up p-6 border border-white/5 bg-zinc-900/40 rounded-3xl">
+                        <h3 class="text-xl font-bold mb-3 text-skylarPink">Print</h3>
+                        <p class="text-gray-400 text-sm">Press, T-Shirts, Large Format, Signages.</p>
+                    </div>
+                    <div class="gsap-fade-up p-6 border border-white/5 bg-zinc-900/40 rounded-3xl">
+                        <h3 class="text-xl font-bold mb-3 text-skylarBlue">Media</h3>
+                        <p class="text-gray-400 text-sm">Photography, Videography, Events.</p>
+                    </div>
+                </div>
+                <div class="text-center gsap-fade-up">
+                    <a href="assets/Skylar_Graphics_Portfolio.pdf" target="_blank" class="inline-block px-8 py-3 bg-white text-black font-bold rounded-full hover:bg-skylarPink hover:text-white transition duration-300">
+                        View Full PDF Portfolio
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer & Contact (Updated layout based on business card) -->
+        <footer class="border-t border-zinc-800 pt-24 pb-12 px-6 bg-[#050505] relative z-30">
+            <div class="max-w-5xl mx-auto text-center">
+                <h2 class="gsap-fade-up text-5xl md:text-7xl font-bold mb-8">Ready to <span class="text-skylarBlue">collaborate?</span></h2>
+                <p class="gsap-fade-up text-xl text-gray-400 mb-16">Remember, Skylar Graphics is only a phone call away...</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-xl mb-20">
+                    <div class="gsap-fade-up flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full bg-skylarPink/10 flex items-center justify-center mb-4 text-skylarPink text-2xl font-bold">@</div>
+                        <a href="mailto:skylargraphics7@gmail.com" class="hover:text-skylarPink transition break-all">skylargraphics7<br>@gmail.com</a>
+                    </div>
+                    <div class="gsap-fade-up flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full bg-skylarBlue/10 flex items-center justify-center mb-4 text-skylarBlue text-2xl font-bold">#</div>
+                        <p>+(233) 026 884 2595<br>+(233) 024 714 9648</p>
+                    </div>
+                    <div class="gsap-fade-up flex flex-col items-center">
+                        <div class="w-16 h-16 rounded-full bg-skylarPink/10 flex items-center justify-center mb-4 text-skylarPink text-2xl font-bold">IG</div>
+                        <a href="https://instagram.com/official_skylar_graphics" target="_blank" class="hover:text-skylarPink transition">official_skylar_graphics</a>
+                    </div>
+                </div>
+                
+                <div class="border-t border-zinc-800 pt-10 flex flex-col md:flex-row justify-between items-center text-sm text-zinc-500">
+                    <p class="mb-4 md:mb-0">&copy; 2026 Skylar Graphics Limitless. All Rights Reserved.</p>
+                    <p>Website Engineered by <a href="https://carlgrantacquah.github.io/" class="text-skylarBlue hover:text-white transition font-bold">Carl Grant-Acquah</a></p>
+                </div>
+            </div>
+        </footer>
+
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+// Register GSAP ScrollTrigger
+gsap.registerPlugin(ScrollTrigger);
+
+/* =========================================================
+   1. AI CANVAS SEQUENCE ANIMATION (Hero Background)
+   ========================================================= */
+const canvas = document.getElementById("hero-canvas");
+const context = canvas.getContext("2d");
+
+// Configuration - Ensure this matches the number of WebP frames you extracted!
+const frameCount = 75; 
+const currentFrame = index => `sequence/frame_${(index + 1).toString().padStart(3, '0')}.webp`;
+
+const images =[];
+const customSequence = { frame: 0 };
+
+// Preload frames to prevent flickering
+for (let i = 0; i < frameCount; i++) {
+    const img = new Image();
+    img.src = currentFrame(i);
+    images.push(img);
+}
+
+// Draw the first frame when loaded
+images[0].onload = render;
+
+function render() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    const img = images[customSequence.frame];
+    if(!img) return;
+
+    // Scale image to cover canvas
+    const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+    const x = (canvas.width / 2) - (img.width / 2) * scale;
+    const y = (canvas.height / 2) - (img.height / 2) * scale;
+    
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(img, x, y, img.width * scale, img.height * scale);
+}
+
+// Tie frame updates to user scroll position
+gsap.to(customSequence, {
+    frame: frameCount - 1,
+    snap: "frame",
+    ease: "none",
+    scrollTrigger: {
+        trigger: "body",
+        start: "top top",
+        end: "150% top",
+        scrub: 0.5 
+    },
+    onUpdate: render
+});
+
+window.addEventListener("resize", render);
+
+/* =========================================================
+   2. TEXT & UI ANIMATIONS
+   ========================================================= */
+
+// Hero Text Load Animation
+const tl = gsap.timeline();
+tl.from(".hero-title", { y: 50, opacity: 0, duration: 1.2, ease: "power3.out", delay: 0.2 })
+  .from(".limitless-text", { y: 20, opacity: 0, duration: 1, ease: "power3.out" }, "-=0.6")
+  .from(".hero-subtitle", { y: 20, opacity: 0, duration: 1, ease: "power3.out" }, "-=0.8")
+  .from("nav", { y: -20, opacity: 0, duration: 1, ease: "power3.out" }, "-=0.8");
+
+// Hero "Limitless" Text - Moves horizontally on scroll
+gsap.to(".limitless-text", {
+    x: "20vw", // Moves to the right by 20% of the viewport width
+    opacity: 0.1,
+    ease: "none",
+    scrollTrigger: {
+        trigger: "body",
+        start: "top top",
+        end: "100% top",
+        scrub: true
+    }
+});
+
+// General Fade Up Animation for sections as they enter the screen
+gsap.utils.toArray(".gsap-fade-up").forEach(element => {
+    gsap.from(element, {
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+            trigger: element,
+            start: "top 85%", // Starts when top of element hits 85% down the viewport
+            toggleActions: "play none none reverse"
+        }
+    });
+});
+
+/* =========================================================
+   3. PRODUCT BOTTLES PARALLAX
+   ========================================================= */
+
+// The Icecream bottle moves slightly UP as you scroll down
+gsap.to("#icecream-bottle", {
+    y: -80, // Pixels to move up
+    ease: "none",
+    scrollTrigger: {
+        trigger: "#products-section",
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1.5 // Smooth catch-up delay
+    }
+});
+
+// The Hair Oil bottle moves slightly DOWN as you scroll down for an alternating effect
+gsap.fromTo("#hairoil-bottle", 
+    { y: -60 }, // Starts slightly up
+    { 
+        y: 80, // Ends up moving down
+        ease: "none",
+        scrollTrigger: {
+            trigger: "#products-section",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.5
+        }
+    }
+);
